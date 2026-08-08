@@ -1,0 +1,14 @@
+[
+  { "name": "type: bug",      "color": "d73a4a", "description": "功能不符合预期" },
+  { "name": "type: feature",  "color": "0e8a16", "description": "新能力或改进" },
+  { "name": "type: docs",     "color": "0075ca", "description": "文档" },
+  { "name": "type: chore",    "color": "cfd3d7", "description": "构建、依赖、杂项" },
+  { "name": "type: refactor", "color": "5319e7", "description": "重构，不改变外部行为" },
+
+  { "name": "priority: high", "color": "b60205", "description": "阻塞，优先处理" },
+  { "name": "priority: low",  "color": "e4e669", "description": "有空再说" },
+
+  { "name": "status: blocked",     "color": "e99695", "description": "等外部条件" },
+  { "name": "status: needs-info",  "color": "fbca04", "description": "信息不足，等补充" },
+  { "name": "status: wontfix",     "color": "ffffff", "description": "确认不做，关闭时说明原因" }
+]

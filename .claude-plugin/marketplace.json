@@ -1,0 +1,12 @@
+{
+  "name": "github-ops",
+  "description": "GitHub 全生命周期工程实践。与具体业务无关，任何 GitHub 项目都能用。",
+  "owner": { "name": "phenix3443", "url": "https://github.com/phenix3443" },
+  "plugins": [
+    {
+      "name": "github-ops",
+      "source": "./",
+      "description": "用 GitHub 管一个项目的完整生命周期：建仓与可见性、rulesets、README 与 docs 分层、ADR、issue 表单与 label、PR 与评审、SemVer 发版、密钥扫描与 Dependabot、Actions 加固、LSP 开发环境、交付收尾。私有和公开仓库都适用。"
+    }
+  ]
+}
