@@ -1,6 +1,6 @@
 {
   "name": "github-ops",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "用 GitHub 管一个项目的完整生命周期：建仓与可见性、rulesets、README 与 docs 分层、ADR、issue 表单与 label、PR 与评审、SemVer 发版、密钥扫描与 Dependabot、Actions 加固、LSP 开发环境、交付收尾。私有和公开仓库都适用。",
   "author": {
     "name": "phenix3443"

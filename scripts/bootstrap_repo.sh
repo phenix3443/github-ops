@@ -26,7 +26,7 @@ for a in "$@"; do
   esac
 done
 
-ASSETS="$(cd "$(dirname "${BASH_SOURCE[0]}")/../assets" && pwd)"
+ASSETS="$(cd "$(dirname "${BASH_SOURCE[0]}")/../skills/repo-governance/assets" && pwd)"
 run() { if [[ $DRY -eq 1 ]]; then echo "  [dry-run] $*"; else "$@"; fi; }
 
 ok()   { printf '  ✓ %s\n' "$1"; }
