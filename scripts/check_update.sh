@@ -10,6 +10,10 @@
 #
 # 输出走 hookSpecificOutput.additionalContext，让模型知道并转告用户，
 # 而不是直接往终端打字。
+#
+# ⚠️ 未加引号的 heredoc 里，变量后面紧跟中文标点必须写成 ${var} ——
+# 「$local_v，」会让 bash 把多字节标点的字节当成变量名的一部分，
+# 报 unbound variable。这个错只在含中文的输出里出现，很难一眼看出来。
 
 set -uo pipefail
 
@@ -60,7 +64,7 @@ if newer "$remote_v" "$local_v"; then
 {
   "hookSpecificOutput": {
     "hookEventName": "SessionStart",
-    "additionalContext": "github-ops 插件有新版本：本地 $local_v，最新 $remote_v。在合适的时机（不要打断用户当前任务）告诉用户可以用 /plugin update github-ops 更新，并附上本次更新内容的链接：https://github.com/$REPO/releases/tag/v$remote_v"
+    "additionalContext": "github-ops 插件有新版本：本地 ${local_v}，最新 ${remote_v}。在合适的时机（不要打断用户当前任务）告诉用户可以用 /plugin update github-ops 更新，更新内容见 https://github.com/${REPO}/releases/tag/v${remote_v}"
   }
 }
 JSON
