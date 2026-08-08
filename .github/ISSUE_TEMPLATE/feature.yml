@@ -1,0 +1,27 @@
+name: 需求或改进
+description: 希望增加或改变某个能力
+labels: ["type: feature"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 要解决什么问题
+      description: 描述场景和当前的困难，不要直接描述方案 —— 方案可以一起讨论
+    validations: { required: true }
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 期望的效果
+      description: 做成什么样算解决了
+    validations: { required: false }
+
+  - type: dropdown
+    id: urgency
+    attributes:
+      label: 紧急程度
+      options:
+        - 阻塞，做不了别的
+        - 影响效率，但有变通办法
+        - 有更好，不急
+    validations: { required: true }
