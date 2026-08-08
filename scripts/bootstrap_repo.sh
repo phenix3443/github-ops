@@ -99,8 +99,9 @@ ok "Dependabot 安全更新"
 # ── Ruleset ─────────────────────────────────────────
 # 只防手滑（删分支、force push），不加 PR 审批 —— 单人仓库加了会把自己锁在外面。
 #
-# ⚠️ 私有仓库用 rulesets 需要 GitHub Pro / Team 以上，免费版会 403。
-# 公开仓库免费。免费私有仓库降级为本地 pre-push 钩子。
+# ⚠️ 私有仓库用 rulesets 需要付费套餐，个人与组织独立计费：
+#    公开仓库免费 / 个人私有需 Pro / 组织私有需 Team。
+#    个人 Pro 不覆盖组织仓库 —— 拿不到时降级为本地 pre-push 钩子。
 echo "默认分支保护"
 if gh api "repos/$REPO/rulesets" --jq '.[].name' 2>/dev/null | grep -qx "main protection"; then
   skip "ruleset「main protection」已存在"
@@ -120,7 +121,11 @@ JSON
   elif err=$(gh api "repos/$REPO/rulesets" --method POST --input "$tmp" --silent 2>&1); then
     ok "ruleset：禁止删除默认分支、禁止 force push"
   elif grep -q "Upgrade to GitHub Pro" <<<"$err"; then
-    echo "  ! 私有仓库的 rulesets 需要 GitHub Pro，当前套餐不支持"
+    if [[ "$REPO" == */* && "$(gh api "repos/$REPO" --jq .owner.type 2>/dev/null)" == "Organization" ]]; then
+      echo "  ! 组织私有仓库的 rulesets 需要组织 Team 套餐（个人 Pro 不覆盖组织）"
+    else
+      echo "  ! 私有仓库的 rulesets 需要 GitHub Pro"
+    fi
     install_prepush_hook
   else
     echo "  ! ruleset 创建失败：$err"

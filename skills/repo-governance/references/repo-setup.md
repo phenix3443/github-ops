@@ -70,14 +70,22 @@ gh repo edit <org>/<name> \
 可叠加多条、任何有读权限的人都能看到规则、能管 commit 元数据、
 可以停用而不删除。新项目直接用 rulesets。
 
-> ⚠️ **私有仓库的 rulesets 和分支保护都需要 GitHub Pro / Team 以上。**
-> 免费套餐下对私有仓库调用会返回
-> `403 Upgrade to GitHub Pro or make this repository public`。
-> 公开仓库免费。
+> ⚠️ **私有仓库的 rulesets 需要付费套餐，而且个人和组织分别计算。**
 >
-> 免费私有仓库的替代方案是本地 `pre-push` 钩子（`bootstrap_repo.sh` 会自动降级安装）。
-> 它挡不住别人、也能被 `--no-verify` 绕过 —— 但它防的本来就是自己手滑，不是防人。
-> 实测能拦住对默认分支的 force push 和删除。
+> | 仓库 | 需要 | 说明 |
+> |---|---|---|
+> | 任意公开仓库 | 免费 | |
+> | **个人**私有仓库 | 个人 **Pro** | |
+> | **组织**私有仓库 | 组织 **Team** | **个人 Pro 不覆盖组织仓库** |
+>
+> 这一条容易误判：升级了个人 Pro 之后，个人名下的私有仓库能建 ruleset，
+> 但组织名下的仍然返回
+> `403 Upgrade to GitHub Pro or make this repository public`。
+> 两者是独立计费的。2026-08-08 在两类仓库上分别实测确认。
+>
+> 拿不到 ruleset 时的替代方案是本地 `pre-push` 钩子
+> （`bootstrap_repo.sh` 会自动降级安装）。它挡不住别人、也能被 `--no-verify` 绕过 ——
+> 但它防的本来就是自己手滑，不是防人。实测能拦住对默认分支的 force push 和删除。
 
 单人项目最小配置（防自己误操作）：
 
