@@ -58,8 +58,12 @@ LEAK = re.compile(r"panghuli|newborn|新生文化|\d{6,}@qq\.com")
 for f in list(ROOT.rglob("*.md")) + list(ROOT.rglob("*.sh")) + list(ROOT.rglob("*.json")):
     if ".git/" in str(f):
         continue
+    shared = False  # 组织 README 模板渲染的 studio-header/support 区块带工作室链接，不在本仓库编辑
     for i, line in enumerate(f.read_text(errors="ignore").splitlines(), 1):
-        if LEAK.search(line) and "phenix3443/github-ops" not in line:
+        if "<!-- studio-" in line:
+            shared = ":start" in line
+            continue
+        if LEAK.search(line) and "phenix3443/github-ops" not in line and not shared:
             errs.append(f"{f.relative_to(ROOT)}:{i} 含未脱敏内容：{line.strip()[:60]}")
 
 print(f"技能 {len(skills)} 个：{', '.join(sorted(s.parent.name for s in skills))}")
