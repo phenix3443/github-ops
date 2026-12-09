@@ -1,0 +1,23 @@
+{
+  "title": "github-ops",
+  "description": "Claude Code 插件。用 GitHub 管理项目完整生命周期的工程实践与自动化工具。",
+  "navigation": {
+    "快速开始": "#quick-start",
+    "命令": "#usage",
+    "开发": "#development",
+    "文档": "#documentation",
+    "问题反馈": "https://github.com/phenix3443/github-ops/issues"
+  },
+  "badges": [
+    {
+      "label": "ci",
+      "url": "https://github.com/phenix3443/github-ops/actions/workflows/ci.yml",
+      "image": "https://github.com/phenix3443/github-ops/actions/workflows/ci.yml/badge.svg"
+    },
+    {
+      "label": "License: MIT",
+      "url": "https://github.com/phenix3443/github-ops/blob/main/LICENSE",
+      "image": "https://img.shields.io/github/license/phenix3443/github-ops"
+    }
+  ]
+}
